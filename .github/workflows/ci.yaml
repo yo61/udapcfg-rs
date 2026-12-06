@@ -161,7 +161,7 @@ jobs:
       - uses: j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3  # v3.1.1
         env:
           # renovate: datasource=github-releases depName=j178/prek extractVersion=^v(?<version>.+)$
-          PREK_VERSION: 0.5.11
+          PREK_VERSION: 0.5.12
           # jactionlint's online rules (yo61/global decisions/2026-10-17-retire-zizmor.md);
           # local hooks stay offline.
           JACTIONLINT_ONLINE: 1
