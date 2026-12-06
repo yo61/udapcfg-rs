@@ -180,18 +180,26 @@ pre-cancels a token to stand in for a timeout is a coin flip. One such test
 scored 210/300 against its mutant before this was found. Until
 [#46](https://github.com/yo61/udapcfg-rs/issues/46) is resolved, this holds.
 
-**A new RUSTSEC advisory fails `check` on every branch at once**, Dependabot's
-included, because `cargo deny check` reads the advisory database live. No PR
-can merge until a separate PR bumps the affected crate in `Cargo.lock`; land
-that first, then rebase the rest.
+**A new RUSTSEC advisory or a yanked crate fails `check` on every branch at
+once**, Dependabot's and Renovate's included, because `cargo deny check` reads
+the advisory database and the registry live, and `deny.toml` sets
+`yanked = "deny"`. `main` goes red with no commit. No PR can merge until a
+separate PR bumps the affected crate in `Cargo.lock`
+(`cargo update -p <crate>`); land that first, then rebase the rest.
 
-**A Dependabot PR rebased by anyone but Dependabot can become unmergeable.**
-#43's rebased head came out unsigned, with Robin as committer, and `main`
-requires signatures, so GitHub reported it `BLOCKED` with every check green.
-Local commits here are signed, so the likely route is GitHub's rebase-style
-"Update branch", which does not sign. Leave the rebase to Dependabot
-(`@dependabot rebase`, or `@dependabot recreate` once someone else has pushed
-to the branch).
+**A bot PR rebased by anyone but its bot becomes unmergeable.** GitHub's
+rebase-style "Update branch" (`gh pr update-branch --rebase`) rewrites the
+head unsigned, with Robin as committer, and `main` requires signatures, so
+GitHub reports the PR `BLOCKED` with every check green. It happened to #43
+(Dependabot) and to #88-#91 (Renovate). Leave the rebase to the bot:
+
+- **Dependabot:** `@dependabot rebase`, or `@dependabot recreate` once someone
+  else has pushed to the branch.
+- **Renovate:** tick the rebase checkbox in the PR body, then run
+  `gh workflow run Renovate -R yo61/infrastructure`. Renovate runs only from
+  that workflow, so the checkbox alone waits for the next six-hourly cron. A
+  dispatch runs against every repository in its `RENOVATE_TARGETS`. Ticking
+  the checkbox also recovers a PR already rebased by hand.
 
 **A blocked hook kills the entire Bash call.** The Last Light gate is a
 `PreToolUse` hook, so combining "record the review" and "push" into one command
