@@ -187,6 +187,13 @@ the advisory database and the registry live, and `deny.toml` sets
 separate PR bumps the affected crate in `Cargo.lock`
 (`cargo update -p <crate>`); land that first, then rebase the rest.
 
+**Crates that pin each other with `=` must be named together.** `serde` requires
+`serde_core = "=<same version>"`, so `cargo update -p serde` alone cannot move
+either one forward and instead downgrades `serde` to 1.0.102, the newest release
+without that pin. Pass every sibling
+(`cargo update -p serde -p serde_core -p serde_derive`), then read
+`git diff Cargo.lock` and confirm nothing went backwards.
+
 **A bot PR rebased by anyone but its bot becomes unmergeable.** GitHub's
 rebase-style "Update branch" (`gh pr update-branch --rebase`) rewrites the
 head unsigned, with Robin as committer, and `main` requires signatures, so
