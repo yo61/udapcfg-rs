@@ -221,7 +221,9 @@ Windows in a leg that never invokes it)
 table (the `netdev` and `futures-util` entries model the expected
 rationale)
 
-## Last triggered: never
+## Last triggered: 2026-12-09 (#100 -- `serde` and `serde_core` 1.0.229
+were yanked, so `cargo deny check` failed the `check` job on `main` and
+on every open PR with no commit having changed)
 
 ---
 
