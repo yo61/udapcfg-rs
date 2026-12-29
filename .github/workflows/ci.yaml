@@ -38,7 +38,7 @@ jobs:
       - name: Supply chain
         run: cargo deny check
 
-  # Compile, lint and test every target go-udap ships, each on its own
+  # Compile, lint and test each target in the matrix, each on its own
   # native runner. Native runners are why this needs no cross-compilation
   # toolchain -- see
   # decisions/2026-09-13-native-runners-over-cross-compilation.md.
@@ -85,10 +85,10 @@ jobs:
           - target: aarch64-unknown-linux-musl
             runner: ubuntu-24.04-arm
             bin: udapcfg
-          - target: x86_64-apple-darwin
-            runner: macos-15-intel
+          # No x86_64-apple-darwin: see decisions/2026-12-29-apple-silicon-ci-leg.md
+          - target: aarch64-apple-darwin
+            runner: macos-26
             bin: udapcfg
-          # aarch64-apple-darwin: see decisions/2026-11-19-drop-aarch64-apple-darwin-ci-leg.md
           - target: x86_64-pc-windows-msvc
             runner: windows-latest
             bin: udapcfg.exe
