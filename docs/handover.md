@@ -96,8 +96,8 @@ two sources of truth.
 denied, along with `panic`, `print_stdout` and `allow_attributes` (use
 `#[expect(..., reason = "...")]`, which self-removes when it stops applying).
 
-Workflows and hooks are linted by `jactionlint` (config in
-`.github/jactionlint.yaml`), both in `prek` and in CI.
+Workflows and hooks are linted by `arbitre` (config in
+`.github/arbitre.yaml`), both in `prek` and in CI.
 
 ### Git
 

@@ -17,6 +17,9 @@ rust = { version = "1.100.1", components = "rustfmt,clippy", profile = "default"
 "cargo:cargo-nextest" = "0.9.154"   # test runner
 "cargo:cargo-mutants" = "27.1.0"    # mutation testing (M1 onward)
 
+# GitHub Actions linter; the prek hook runs it.
+"github:jdx/arbitre" = "3.1.0"
+
 [env]
 # Fail the build on warnings everywhere, matching the project's zero-warnings
 # policy, without needing the flag on every invocation.
