@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd  # v5.6.1
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28  # v5.7.0
         with:
           # Pin mise itself, like every tool in mise.toml. Unpinned, the
           # action asks mise's update channel for the latest version and
@@ -27,7 +27,7 @@ jobs:
           # disagree. On 2026-09-08 the channel advertised 2026.9.3 while
           # the newest published release was 2026.9.2, so every run 404'd.
           # Renovate moves it, in every job at once, like the toolchain.
-          version: 2026.12.15
+          version: 2026.12.18
       # Only the platform-independent gates live here. Formatting and the
       # supply-chain audit read source and metadata, not cfg'd code, so
       # running them once is running them everywhere. Clippy and the test
@@ -99,9 +99,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd  # v5.6.1
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28  # v5.7.0
         with:
-          version: 2026.12.15
+          version: 2026.12.18
           # mise.toml stays the single source of truth for versions, but
           # this job needs only the toolchain and the test runner. Naming
           # them skips building cargo-deny, cargo-audit and cargo-mutants
@@ -155,10 +155,10 @@ jobs:
           persist-credentials: false
       # The cargo-fmt hook is `language: system`, so cargo must be on PATH.
       # Same mise pin as the check job -- see the comment there.
-      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd  # v5.6.1
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28  # v5.7.0
         with:
-          version: 2026.12.15
-      - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2  # v3.1.2
+          version: 2026.12.18
+      - uses: j178/prek-action@a823005f58e444f53aa44082571ac2cc45c38a87  # v3.1.3
         env:
           # renovate: datasource=github-releases depName=j178/prek extractVersion=^v(?<version>.+)$
           PREK_VERSION: 0.6.2
