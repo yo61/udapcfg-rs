@@ -16,10 +16,15 @@ repos:
       - id: commitlint
         stages: [commit-msg]
         additional_dependencies: ['@commitlint/config-conventional']
-  - repo: https://github.com/jdx/jactionlint
-    rev: a802612e0846e690cda57bfdd3113b53cf4683a2  # frozen: v2.7.2
+  # arbitre publishes no hooks of its own; mise.toml pins the version.
+  - repo: local
     hooks:
-      - id: jactionlint
+      - id: arbitre
+        name: Lint GitHub Actions files
+        entry: arbitre
+        language: system
+        types: [yaml]
+        files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
   - repo: local
     hooks:
       # Formatting only. clippy is deliberately absent: it takes minutes on

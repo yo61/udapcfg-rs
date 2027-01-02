@@ -162,9 +162,9 @@ jobs:
         env:
           # renovate: datasource=github-releases depName=j178/prek extractVersion=^v(?<version>.+)$
           PREK_VERSION: 0.6.2
-          # jactionlint's online rules (yo61/global decisions/2026-10-17-retire-zizmor.md);
+          # arbitre's online rules (yo61/global decisions/2026-10-17-retire-zizmor.md);
           # local hooks stay offline.
-          JACTIONLINT_ONLINE: 1
+          ARBITRE_ONLINE: 1
           GITHUB_TOKEN: ${{ github.token }}
         with:
           prek-version: ${{ env.PREK_VERSION }}
